@@ -82,7 +82,17 @@ footer{text-align:center;padding:28px 10px;color:#b46c8c;font:12px Arial,sans-se
   <p class="subtitle" style="font-size:12px">Indice : une date importante ✨</p>
  </div>
 </section>
-<main id="site" class="hidden">
+<section id="welcome" class="hidden" style="min-height:100vh;background:linear-gradient(135deg,#ffe1ef,#ffc4df);display:grid;place-items:center;padding:20px;text-align:center;">
+  <div style="background:white;border:3px dashed #ed91bc;border-radius:28px;padding:35px 20px;max-width:430px;width:100%;box-shadow:0 8px 25px #e89abb66;">
+    <div style="font-size:65px;">🎀🐱</div>
+    <h1 style="color:#d45b96;font-family:Georgia;font-size:35px;">Hello My Love!</h1>
+    <p style="color:#bd6994;font-size:18px;">Would you like to open your gift? 💗</p>
+    <button onclick="openGift()" style="background:#e982b2;color:white;border:0;border-radius:25px;padding:13px 25px;margin:10px;font-size:15px;cursor:pointer;">YES PLEASE 💕</button>
+    <button onclick="notYet()" style="background:#f7d5e6;color:#a94c7c;border:0;border-radius:25px;padding:13px 25px;margin:10px;font-size:15px;cursor:pointer;">NO THANKS</button>
+    <p id="welcomeMessage" style="color:#d45b96;"></p>
+  </div>
+</section>
+ <main id="site" class="hidden">
  <div class="topbar">
   <div class="logo">♡ KH AOULA'S LITTLE WORLD ♡</div>
   <nav>
@@ -133,7 +143,23 @@ allowfullscreen>
 </main>
 <script>
 const gate=document.getElementById('gate'),site=document.getElementById('site'),code=document.getElementById('code'),error=document.getElementById('error');
-function openSite(){if(code.value==='2101'){gate.classList.add('hidden');site.classList.remove('hidden');window.scrollTo(0,0);hearts();}else{error.textContent='Ce code ne semble pas correct. Réessaie ♡';code.value='';code.focus();}}
+function openSite(){
+  if(code.value==='2101'){
+    gate.classList.add('hidden');
+    document.getElementById('welcome').classList.remove('hidden');
+  }else{
+    document.getElementById('error').textContent='Code incorrect 💗';
+  }
+}
+
+function openGift(){
+  document.getElementById('welcome').classList.add('hidden');
+  site.classList.remove('hidden');
+}
+
+function notYet(){
+  document.getElementById('welcomeMessage').textContent='Your surprise is waiting for you 💕';
+}
 document.getElementById('enter').addEventListener('click',openSite);
 code.addEventListener('keydown',e=>{if(e.key==='Enter')openSite();});
 function hearts(){const symbols=['♡','♥','✧','🎀'];for(let i=0;i<14;i++){const el=document.createElement('span');el.className='heart';el.textContent=symbols[i%symbols.length];el.style.left=(Math.random()*100)+'vw';el.style.animationDelay=(Math.random()*8)+'s';el.style.animationDuration=(7+Math.random()*6)+'s';document.body.appendChild(el);}}
